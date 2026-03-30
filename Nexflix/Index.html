@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Netflix</h1>
+            <button id="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-icon" aria-hidden="true">🌙</span>
+            </button>
+        </header>
+
+        <section id="profiles" aria-labelledby="profiles-title">
+            <h2 id="profiles-title">Quem está assistindo?</h2>
+            <p>Descubra os melhores conteúdos para você.</p>
+
+            <ul class="profiles">
+                <li class="profile">
+                    <a href="catalogo/catalogo.html">
+                        <img src="/assets/unnamed.jpg" alt="Imagem em miniatura do perfil João">
+                        <h3>João</h3>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html">
+                        <img src="/assets/unnamed1.jpg" alt="Imagem em miniatura do perfil Maria">
+                        <h3>Maria</h3>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html">
+                        <img src="/assets/unnamed2.jpg" alt="Imagem em miniatura do perfil Carlos">
+                        <h3>Carlos</h3>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html">
+                        <img src="/assets/unnamed4.jpg" alt="Imagem em miniatura do perfil Ana">
+                        <h3>Ana</h3>
+                    </a>
+                </li>
+            </ul>
+
+            <button class="manage-profiles">Gerenciar Perfis</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Netflix | <a href="arquivos.html">Ver Todos os Arquivos</a></p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        const icon = document.querySelector('#theme-toggle .theme-icon');
+        const savedTheme = localStorage.getItem('theme');
+
+        function updateIcon(isLight) {
+            icon.textContent = isLight ? '☀️' : '🌙';
+        }
+
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            updateIcon(true);
+        } else {
+            updateIcon(false);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isLight = body.classList.toggle('light-mode');
+            updateIcon(isLight);
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+
+        const profileLinks = document.querySelectorAll('.profiles .profile a');
+        profileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const profile = link.closest('.profile');
+                if (!profile) return;
+
+                const nameEl = profile.querySelector('h3');
+                const imgEl = profile.querySelector('img');
+
+                const name = nameEl ? nameEl.textContent.trim() : '';
+                const image = imgEl ? imgEl.src : '';
+
+                if (name) localStorage.setItem('perfilAtivoNome', name);
+                if (image) localStorage.setItem('perfilAtivoImagem', image);
+            });
+        });
+    </script> <script src="jscatalogo/index.js"></script>
+</body>
+</html>
